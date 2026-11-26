@@ -11,8 +11,6 @@ st.set_page_config(page_title=config.APP_TITLE, page_icon="🏭", layout="wide",
 @st.cache_resource(show_spinner=False)
 def get_engine():
     return Engine()
-
-
 eng = get_engine()
 
 COL = {"ok": "#3fb950", "warn": "#d29922", "crit": "#f85149", "na": "#8b949e", "sim": "#58a6ff"}
