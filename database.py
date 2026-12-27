@@ -29,7 +29,8 @@ def now_iso():
 
 
 class Database:
-    def __init__(self, path=config.DB_PATH):
+    def __init__(self, path=None):
+        path = config.DB_PATH if path is None else path
         self.lock = threading.Lock()
         self.error = None
         self.ready = False
@@ -105,6 +106,16 @@ class Database:
     def clear_source(self, source):
         for t in ("telemetry", "detections", "degradation_events"):
             self._exec(f"DELETE FROM {t} WHERE source=?", (source,))
+
+    def close(self):
+        with self.lock:
+            self.ready = False
+            try:
+                if hasattr(self, "conn") and self.conn:
+                    self.conn.close()
+                    self.conn = None
+            except Exception:
+                pass
 
     # ---- readers
     def get_events(self, source, limit):

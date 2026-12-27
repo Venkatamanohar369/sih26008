@@ -47,8 +47,11 @@ def normalize(raw, source):
         else:
             out[field], out["status"][key] = val, "OK"
     pc = raw.get("pass_count")
-    out["pass_count"] = int(pc) if isinstance(pc, (int, float)) and not isinstance(pc, bool) and pc >= 0 else None
-    m = str(raw.get("motor", "")).upper()
+    if isinstance(pc, (int, float)) and not isinstance(pc, bool) and math.isfinite(pc) and 0 <= pc <= 1_000_000_000:
+        out["pass_count"] = int(pc)
+    else:
+        out["pass_count"] = None
+    m = str(raw["motor"]).upper() if raw.get("motor") is not None else ""
     out["motor"] = m if m in ("RUNNING", "STOPPED") else None
     sw = raw.get("safety_switch")
     if isinstance(sw, bool):
@@ -74,16 +77,16 @@ class SerialReader(threading.Thread):
         self.start()
 
     def set_enabled(self, on):
-        self.enabled = on
-        if not on:
-            self._close()
+        self.enabled = bool(on)
+        if not self.enabled:
+            self.connected = False
 
     def _find_port(self):
         if config.SERIAL_PORT:
             return config.SERIAL_PORT
         from serial.tools import list_ports
-        for p in list_ports.comports():
-            if any(k in p.device for k in ("ttyUSB", "ttyACM", "COM")):
+        for p in sorted(list_ports.comports(), key=lambda x: x.device):
+            if any(k in p.device for k in ("ttyUSB", "ttyACM", "COM", "cu.usb", "tty.usb")):
                 return p.device
         return None
 
@@ -94,21 +97,26 @@ class SerialReader(threading.Thread):
             if not port:
                 self.last_error = "no serial port found"
                 return False
-            self.ser = serial.Serial(port, config.SERIAL_BAUD, timeout=1)
+            ser = serial.Serial(port, config.SERIAL_BAUD, timeout=1)
+            with self._wlock:
+                self.ser = ser
             self.port, self.connected, self.last_error = port, True, None
             return True
         except Exception as e:
-            self.last_error, self.connected, self.ser = f"open failed: {e}", False, None
+            self.last_error, self.connected = f"open failed: {e}", False
+            with self._wlock:
+                self.ser = None
             return False
 
     def _close(self):
         self.connected = False
-        try:
-            if self.ser:
-                self.ser.close()
-        except Exception:
-            pass
-        self.ser = None
+        with self._wlock:
+            ser, self.ser = self.ser, None
+            try:
+                if ser:
+                    ser.close()
+            except Exception:
+                pass
 
     def write_line(self, line):
         with self._wlock:
@@ -123,6 +131,8 @@ class SerialReader(threading.Thread):
     def run(self):
         while True:
             if not self.enabled:
+                if self.ser is not None:
+                    self._close()
                 time.sleep(0.5)
                 continue
             if self.ser is None and not self._open():
@@ -130,6 +140,8 @@ class SerialReader(threading.Thread):
                 continue
             try:
                 line = self.ser.readline()          # 1 s timeout; silence is handled by the heartbeat monitor
+                if not self.enabled:
+                    continue
                 if not line:
                     continue
                 raw, err = parse_line(line.decode("utf-8", errors="replace"))
@@ -164,7 +176,7 @@ class DemoGenerator:
         p = self.pass_count % 40
         raw = {
             "ts": int(now), "pass_count": self.pass_count,
-            "temp_c": round(30 + self.pass_count * 0.05 + random.uniform(-0.4, 0.4), 1),
+            "temp_c": round(30.0 + p * 0.65 + random.uniform(-0.4, 0.4), 1),
             "sound": int(400 + random.uniform(-40, 40) + (150 if p > 25 else 0)),
             "speed_rpm": 0 if stopped else round(28 + random.uniform(-1, 1), 1),
             "motor": "STOPPED" if stopped else "RUNNING", "safety_switch": "ENABLED",

@@ -2,6 +2,7 @@
 The Streamlit UI only reads get_state(); it never touches serial/camera/model directly."""
 import logging, threading, time
 from logging.handlers import RotatingFileHandler
+import pandas as pd
 import config
 from database import Database
 from camera import CameraStream, synthetic_frame
@@ -30,6 +31,7 @@ class Engine:
         self.safety = SafetyMonitor()
         self.stop_latched, self.stop_sent = False, False
         self.last_infer = self.last_tel_log = 0.0
+        self._last_logged_tel_rx = None
         self._apply_mode()
         threading.Thread(target=self._loop, daemon=True, name="engine").start()
 
@@ -42,6 +44,7 @@ class Engine:
             self.window, self.window_frames = [], 0
             self.last_pass, self.last = None, None
             self.stop_latched = self.stop_sent = False
+            self._last_logged_tel_rx = None
             self.safety.reset()
             live = self.mode == "LIVE"
             self.camera.set_enabled(live)
@@ -58,17 +61,20 @@ class Engine:
             return
         r = df.iloc[-1]
         score = float(r["degradation_score"])
+        conf = None if pd.isna(r["confidence"]) else float(r["confidence"])
+        pos = None if pd.isna(r["position"]) else str(r["position"])
         trend, slope = self.scorer.trend()
-        self.last = {"pass": int(r["pass_count"]), "cls": r["detected_class"], "conf": r["confidence"],
-                     "x_pct": None, "position": r["position"], "score": score, "instant": None,
+        self.last = {"pass": int(r["pass_count"]), "cls": r["detected_class"], "conf": conf,
+                     "x_pct": None, "position": pos, "score": score, "instant": None,
                      "trend": trend, "slope": slope, "condition": r["condition"], "stage": stage_of(score),
                      "severity": config.CLASS_SEVERITY.get(r["detected_class"], "UNKNOWN"),
                      "ts": r["timestamp"], "restored": True}
 
     def set_mode(self, mode):
-        if mode in ("DEMO", "LIVE") and mode != self.mode:
-            self.mode = mode
-            self._apply_mode()
+        with self.lock:
+            if mode in ("DEMO", "LIVE") and mode != self.mode:
+                self.mode = mode
+                self._apply_mode()
 
     def reset_demo(self):
         with self.lock:
@@ -99,24 +105,32 @@ class Engine:
 
     def _tick(self):
         now = time.time()
-        if self.mode == "DEMO":
-            tel = self.demo.step(now, self.stop_latched)
+        with self.lock:
+            mode = self.mode
+            stopped = self.stop_latched
+        if mode == "DEMO":
+            tel = self.demo.step(now, stopped)
             with self.lock:
-                self.tel = tel
+                if self.mode == "DEMO":
+                    self.tel = tel
             self.safety.beat()
         with self.lock:
             tel = self.tel
-        if tel and now - self.last_tel_log >= config.TELEMETRY_LOG_INTERVAL_S:
+            mode = self.mode
+        if (tel and tel.get("rx") != self._last_logged_tel_rx
+                and now - tel.get("rx", now) <= config.STALE_AFTER_S
+                and now - self.last_tel_log >= config.TELEMETRY_LOG_INTERVAL_S):
             self.last_tel_log = now
+            self._last_logged_tel_rx = tel.get("rx")
             self.db.log_telemetry(tel, motor_state_of(tel))
         if now - self.last_infer >= config.INFER_INTERVAL_S:
             self.last_infer = now
-            self._vision_step(now, tel)
+            self._vision_step(now, tel, mode)
         if tel:
             self._track_pass(tel)
 
-    def _vision_step(self, now, tel):
-        if self.mode == "DEMO":
+    def _vision_step(self, now, tel, mode):
+        if mode == "DEMO":
             frame, src = synthetic_frame(), "SIMULATED"
             dets, err = self.demo.detections(frame.shape), None
         else:
@@ -126,6 +140,8 @@ class Engine:
             else:
                 dets, err = self.detector.detect(frame)
         with self.lock:
+            if self.mode != mode:
+                return
             self.det_err = err
             self.frame_src = src
             if frame is not None:
@@ -151,7 +167,10 @@ class Engine:
             self.last_pass = pc
 
     def _on_pass(self, pc, tel):
+        src = tel.get("source", self.mode)
         with self.lock:
+            if self.mode != src:
+                return
             window, frames = self.window, self.window_frames
             self.window, self.window_frames = [], 0
         if frames == 0:
@@ -168,10 +187,12 @@ class Engine:
                     "ts": time.strftime("%Y-%m-%d %H:%M:%S")})
         motor = motor_state_of(tel)
         if best:
-            self.db.log_detection(self.mode, pc, best)
-        self.db.log_degradation(self.mode, res, tel, motor)
+            self.db.log_detection(src, pc, best)
+        self.db.log_degradation(src, res, tel, motor)
         prev = self.last["condition"] if self.last else "NORMAL"
         with self.lock:
+            if self.mode != src:
+                return
             self.last = res
             if res["condition"] == "CRITICAL" and not self.stop_latched:
                 self.stop_latched = True

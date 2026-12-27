@@ -34,15 +34,19 @@ class YoloDetector:
 
     def detect(self, frame):
         """-> (list[dict]|None, error|None). None means inference did NOT happen."""
-        if self.model is None:
+        model = self.model
+        if model is None:
             return None, self.error or "model not loaded"
         try:
-            r = self.model.predict(frame, imgsz=config.YOLO_IMGSZ, conf=config.YOLO_CONF, verbose=False)[0]
+            r = model.predict(frame, imgsz=config.YOLO_IMGSZ, conf=config.YOLO_CONF, verbose=False)[0]
             h, w = frame.shape[:2]
             out = []
+            names = r.names
             for b in r.boxes:
                 x1, y1, x2, y2 = [int(v) for v in b.xyxy[0].tolist()]
-                out.append({"cls": r.names[int(b.cls[0])], "conf": round(float(b.conf[0]), 2),
+                idx = int(b.cls[0])
+                cls_name = names.get(idx, str(idx)) if isinstance(names, dict) else (names[idx] if 0 <= idx < len(names) else str(idx))
+                out.append({"cls": cls_name, "conf": round(float(b.conf[0]), 2),
                             "bbox": (x1, y1, x2, y2), "x_pct": round(100 * (x1 + x2) / 2 / w, 1)})
             self._fails, self.state, self.error = 0, "READY", None
             return out, None

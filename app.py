@@ -99,7 +99,8 @@ with st.sidebar:
     st.markdown("### System information")
     cpu = "n/a"
     try:
-        cpu = f"{int(open('/sys/class/thermal/thermal_zone0/temp').read()) / 1000:.1f} °C"
+        with open("/sys/class/thermal/thermal_zone0/temp") as f:
+            cpu = f"{int(f.read()) / 1000:.1f} °C"
     except Exception:
         pass
     st.caption(f"Host: {socket.gethostname()}  \nPlatform: {platform.system()} {platform.machine()}  \n"
@@ -119,11 +120,11 @@ def fmt(tel, key, unit, digits=1):
 
 def header(S):
     tag = ("SIMULATED DATA - DEMO MODE", "sim") if S["mode"] == "DEMO" else ("LIVE", "ok")
-    pi = "ONLINE"
+    host_lbl = "Raspberry Pi" if platform.machine().lower().startswith(("arm", "aarch")) else "Dashboard Host"
     esp = S["esp32"]
     st.markdown(f"""<div class="hdr"><div class="t">{config.APP_TITLE}</div>
     <div>{chip('●', tag[0], tag[1])}{chip('TIME', dt.datetime.now().strftime('%Y-%m-%d %H:%M:%S'), 'na')}
-    {chip('Raspberry Pi (dashboard host)', pi)}{chip('ESP32', esp)}{chip('Motor', S['motor'])}</div></div>""",
+    {chip(host_lbl, 'ONLINE')}{chip('ESP32', esp)}{chip('Motor', S['motor'])}</div></div>""",
                 unsafe_allow_html=True)
     st.markdown('<div class="pipe" style="margin:8px 0">' + '<i>→</i>'.join(
         f"<span>{x}</span>" for x in ["DETECT", "LOCALIZE", "TRACK", "ASSESS", "PREDICT TREND", "ACT"]) + '</div>',
@@ -217,7 +218,7 @@ def localization_and_timeline(S):
     last = S["last"]
     st.markdown("##### Fault localization (last scored pass)")
     if last:
-        conf = "N/A" if last["conf"] is None else f"{last['conf']:.2f}"
+        conf = "N/A" if last["conf"] is None or pd.isna(last["conf"]) else f"{last['conf']:.2f}"
         rows = [("Defect class", last["cls"]), ("Belt position", last.get("position") or "N/A"),
                 ("Pass number", last["pass"]), ("Confidence", conf), ("Severity", last["severity"])]
         st.table(pd.DataFrame(rows, columns=["Field", "Value"]).set_index("Field"))

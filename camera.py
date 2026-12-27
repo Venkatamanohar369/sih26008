@@ -15,9 +15,11 @@ class CameraStream(threading.Thread):
         self.start()
 
     def set_enabled(self, on):
-        self.enabled = on
-        if not on:
-            self._release()
+        self.enabled = bool(on)
+        if not self.enabled:
+            with self._lock:
+                self._frame = None
+                self._ts = None
 
     def _release(self):
         try:
@@ -28,6 +30,7 @@ class CameraStream(threading.Thread):
         self._cap = None
         with self._lock:
             self._frame = None
+            self._ts = None
 
     def _open(self):
         api = cv2.CAP_DSHOW if platform.system() == "Windows" else cv2.CAP_ANY
@@ -44,6 +47,9 @@ class CameraStream(threading.Thread):
         fails = 0
         while True:
             if not self.enabled:
+                if self._cap is not None:
+                    self._release()
+                    fails = 0
                 time.sleep(0.5)
                 continue
             try:

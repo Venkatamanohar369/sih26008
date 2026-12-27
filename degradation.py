@@ -53,7 +53,12 @@ class DegradationScorer:
         if len(pts) < 3 or len({p for p, _ in pts}) < 2:
             return "INSUFFICIENT DATA", None
         x, y = zip(*pts)
-        slope = float(np.polyfit(x, y, 1)[0])
+        xm = sum(x) / len(x)
+        ym = sum(y) / len(y)
+        denom = sum((xi - xm) ** 2 for xi in x)
+        if denom == 0:
+            return "INSUFFICIENT DATA", None
+        slope = float(sum((xi - xm) * (yi - ym) for xi, yi in zip(x, y)) / denom)
         if slope > T["trend_eps"]:
             return "INCREASING", slope
         if slope < -T["trend_eps"]:
@@ -65,6 +70,7 @@ class DegradationScorer:
         a = T["ema_alpha"]
         self.ema = inst if not self.hist else a * inst + (1 - a) * self.ema
         self.hist.append((pass_count, self.ema))
+        score = round(self.ema, 1)
         trend, slope = self.trend()
-        return {"score": round(self.ema, 1), "instant": round(inst, 1), "trend": trend, "slope": slope,
-                "condition": condition_of(self.ema), "stage": stage_of(self.ema)}
+        return {"score": score, "instant": round(inst, 1), "trend": trend, "slope": slope,
+                "condition": condition_of(score), "stage": stage_of(score)}
