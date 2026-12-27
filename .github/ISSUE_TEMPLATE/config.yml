@@ -3,3 +3,6 @@ contact_links:
   - name: Architecture & Design Overview
     url: https://github.com/Venkatamanohar369/sih26008/blob/main/docs/ARCHITECTURE.md
     about: Review the pipeline, JSON contract, and fault-handling design before opening an issue.
+  - name: Troubleshooting Guide
+    url: https://github.com/Venkatamanohar369/sih26008/blob/main/docs/TROUBLESHOOTING.md
+    about: Check serial, camera, YOLO model export, and Cloudflare Tunnel fixes first.

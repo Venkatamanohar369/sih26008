@@ -302,7 +302,8 @@ python -m pytest -v
 ├── .github/workflows/ci.yml    # Automated syntax check & pytest CI
 ├── docs/
 │   ├── ARCHITECTURE.md         # Pipeline design, module contracts & fault guarantees
-│   └── ROADMAP.md              # Implemented MVP vs. planned industrial expansion
+│   ├── ROADMAP.md              # Implemented MVP vs. planned industrial expansion
+│   └── TROUBLESHOOTING.md      # Serial, camera, YOLO NCNN, and tunnel fixes
 ├── images/                     # Practical benchtop conveyor rig & splice defect photos
 ├── models/                     # YOLOv8n NCNN / PT weights (gitignored aside from .gitkeep)
 ├── tests/test_core.py          # Automated parsing, fault, scoring, safety & DB tests
@@ -332,6 +333,7 @@ If this project helped you build or study edge-AI conveyor health monitoring, **
 
 - **Report a bug:** [Open a Bug Report](https://github.com/Venkatamanohar369/sih26008/issues/new?template=bug_report.md)
 - **Request a feature:** [Open a Feature Request](https://github.com/Venkatamanohar369/sih26008/issues/new?template=feature_request.md)
+- **Troubleshoot hardware or setup:** See [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md)
 - **Explore planned upgrades:** See [`docs/ROADMAP.md`](docs/ROADMAP.md)
 - **Contribute & Security:** Read [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), and [`SECURITY.md`](SECURITY.md)
 

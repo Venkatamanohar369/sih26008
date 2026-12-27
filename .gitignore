@@ -1,5 +1,12 @@
 .env
 data/*.db*
 logs/*.log*
+models/*.pt
+models/*.onnx
+models/*_ncnn_model/
 __pycache__/
+*.py[cod]
+.pytest_cache/
 .venv/
+.DS_Store
+Thumbs.db
