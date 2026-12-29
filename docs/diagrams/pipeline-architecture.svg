@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 445" width="980" height="445" role="img" aria-label="PredBelt (SIH26008) — Single-Process Edge-AI &amp; Telemetry Pipeline">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0D9488" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#DC2626" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B" />
+    </marker>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="0.75" y="0.75" width="978.5" height="443.5" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <rect x="1" y="1" width="978" height="443" rx="12" fill="url(#grid)" opacity="0.65" />
+  <rect x="24" y="20" width="5" height="36" rx="2.5" fill="#2563EB" />
+  <text x="38" y="36" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">PredBelt (SIH26008) — Single-Process Edge-AI &amp; Telemetry Pipeline</text>
+  <text x="38" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Thread-safe Engine owns camera &amp; serial handles; Streamlit HMI reads immutable state snapshots</text>
+  <line x1="24" y1="68" x2="956" y2="68" stroke="#E2E8F0" stroke-width="1" />
+  <rect x="34" y="96" width="206" height="68" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+  <rect x="34" y="102" width="4" height="56" rx="2" fill="#2563EB" />
+  <text x="139.0" y="119.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">USB Webcam (5 fps)</text>
+  <text x="139.0" y="134.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">camera.py · 640x480</text>
+  <text x="139.0" y="149.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Drops stale frames &gt; 3.0s</text>
+  <rect x="34" y="198" width="206" height="68" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" />
+  <rect x="34" y="204" width="4" height="56" rx="2" fill="#7C3AED" />
+  <text x="139.0" y="221.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">YOLOv8n (NCNN / PT)</text>
+  <text x="139.0" y="236.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">yolo_detector.py</text>
+  <text x="139.0" y="251.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">imgsz=320 · conf=0.35</text>
+  <rect x="34" y="300" width="206" height="72" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" />
+  <rect x="34" y="306" width="4" height="60" rx="2" fill="#D97706" />
+  <text x="139.0" y="325.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#92400E">ESP32 Serial JSON</text>
+  <text x="139.0" y="340.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">telemetry.py · 115200 baud</text>
+  <text x="139.0" y="355.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Missing/NaN -&gt; N/A or FAULT</text>
+  <rect x="308" y="178" width="224" height="114" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5" />
+  <rect x="308" y="184" width="4" height="102" rx="2" fill="#0D9488" />
+  <rect x="486" y="185" width="38" height="16" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1" />
+  <text x="505.0" y="196.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9" font-weight="700" fill="#115E59">CORE</text>
+  <text x="422.0" y="216.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#115E59">Engine Background Thread</text>
+  <text x="422.0" y="231.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">engine.py (~1 inference/s)</text>
+  <text x="422.0" y="246.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Single Hardware Owner</text>
+  <text x="422.0" y="261.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Per-pass worst-defect gate</text>
+  <rect x="592" y="94" width="174" height="72" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+  <rect x="592" y="100" width="4" height="60" rx="2" fill="#2563EB" />
+  <text x="681.0" y="119.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">DegradationScorer</text>
+  <text x="681.0" y="134.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">degradation.py</text>
+  <text x="681.0" y="149.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">EMA (a=0.4) + 8-pass slope</text>
+  <rect x="592" y="206" width="174" height="72" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5" />
+  <rect x="592" y="212" width="4" height="60" rx="2" fill="#DC2626" />
+  <text x="681.0" y="231.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">SafetyMonitor &amp; Latch</text>
+  <text x="681.0" y="246.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">safety.py</text>
+  <text x="681.0" y="261.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">3s Stale / 5s Heartbeat</text>
+  <rect x="592" y="304" width="174" height="72" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
+  <rect x="592" y="310" width="4" height="60" rx="2" fill="#475569" />
+  <text x="681.0" y="329.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">SQLite WAL Storage</text>
+  <text x="681.0" y="344.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">database.py (&lt;=5000 rows)</text>
+  <text x="681.0" y="359.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">DEMO | LIVE isolated</text>
+  <rect x="822" y="166" width="128" height="86" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5" />
+  <rect x="822" y="172" width="4" height="74" rx="2" fill="#16A34A" />
+  <text x="888.0" y="198.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#166534">Streamlit HMI</text>
+  <text x="888.0" y="213.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">app.py (:8501)</text>
+  <text x="888.0" y="228.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Read-only state</text>
+  <rect x="822" y="294" width="128" height="66" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" />
+  <rect x="822" y="300" width="4" height="54" rx="2" fill="#7C3AED" />
+  <text x="888.0" y="316.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">Cloudflare Tunnel</text>
+  <text x="888.0" y="331.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Optional HTTPS</text>
+  <text x="888.0" y="346.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Port 8501 only</text>
+  <path d="M 240.0 130.0 L 274.0 130.0 L 274.0 210.0 L 308.0 210.0" fill="none" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)" />
+  <rect x="249.0" y="157.0" width="50.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="274.0" y="168.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#2563EB">Frames</text>
+  <path d="M 240.0 232.0 L 308.0 232.0" fill="none" stroke="#7C3AED" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+  <rect x="237.0" y="210.0" width="74.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="274.0" y="221.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#7C3AED">Detections</text>
+  <path d="M 240.0 336.0 L 274.0 336.0 L 274.0 260.0 L 308.0 260.0" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrow-amber)" />
+  <rect x="251.0" y="290.0" width="46.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="274.0" y="301.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#D97706">JSON</text>
+  <path d="M 532.0 206.0 L 562.0 206.0 L 562.0 130.0 L 592.0 130.0" fill="none" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)" />
+  <rect x="525.0" y="158.0" width="74.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="562.0" y="169.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#2563EB">Valid pass</text>
+  <path d="M 532.0 242.0 L 592.0 242.0" fill="none" stroke="#DC2626" stroke-width="1.6" marker-end="url(#arrow-red)" />
+  <rect x="531.0" y="220.0" width="62.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="562.0" y="231.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#DC2626">CRITICAL</text>
+  <path d="M 532.0 268.0 L 562.0 268.0 L 562.0 340.0 L 592.0 340.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow-muted)" />
+  <rect x="525.0" y="296.0" width="74.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="562.0" y="307.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#475569">source tag</text>
+  <path d="M 532.0 188.0 L 822.0 188.0" fill="none" stroke="#16A34A" stroke-width="1.6" marker-end="url(#arrow)" />
+  <rect x="761.0" y="166.0" width="62.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="792.0" y="177.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#16A34A">Snapshot</text>
+  <path d="M 886.0 252.0 L 886.0 294.0" fill="none" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrow)" />
+  <rect x="893.0" y="265.0" width="46.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="916.0" y="276.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#7C3AED">HTTPS</text>
+  <path d="M 766.0 242.0 L 790.0 242.0 L 790.0 408.0 L 137.0 408.0 L 137.0 372.0" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-red)" />
+  <rect x="314.0" y="392.0" width="272.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="450.0" y="403.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#DC2626">Optional MOTOR_STOP (ENABLE_STOP_COMMAND=1)</text>
+</svg>

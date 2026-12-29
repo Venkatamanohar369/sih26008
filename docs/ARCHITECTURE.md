@@ -6,19 +6,7 @@
 
 ## End-to-End Pipeline
 
-```mermaid
-flowchart LR
-    Cam["USB Webcam (5 fps)<br/>camera.py"] --> Eng["Engine Background Thread<br/>engine.py (~1 inference/s)"]
-    Yolo["YOLOv8n NCNN / PT<br/>yolo_detector.py"] <--> Eng
-    ESP["ESP32 Serial JSON (115200 baud)<br/>telemetry.py"] --> Eng
-    Eng -->|"New pass_count & valid frames"| Deg["DegradationScorer<br/>degradation.py"]
-    Deg -->|"EMA score + slope + condition"| Eng
-    Eng -->|"CRITICAL condition"| Safe["SafetyMonitor & Stop Latch<br/>safety.py"]
-    Safe -->|"Optional MOTOR_STOP"| ESP
-    Eng -->|"source = DEMO | LIVE"| DB["SQLite WAL Storage<br/>database.py"]
-    Eng -->|"Read-only snapshot"| UI["Streamlit HMI (:8501)<br/>app.py"]
-    UI -->|"HTTPS"| CF["Cloudflare Tunnel"]
-```
+![PredBelt End-to-End Pipeline](diagrams/pipeline-architecture.svg)
 
 ## Module Responsibilities
 

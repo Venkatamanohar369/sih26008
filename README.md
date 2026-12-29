@@ -7,18 +7,6 @@
 <p>
   <a href="https://github.com/Venkatamanohar369/sih26008/actions/workflows/ci.yml"><img src="https://github.com/Venkatamanohar369/sih26008/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Venkatamanohar369/sih26008?color=blue" alt="MIT License" /></a>
-  <a href="https://github.com/Venkatamanohar369/sih26008/stargazers"><img src="https://img.shields.io/github/stars/Venkatamanohar369/sih26008?style=flat&amp;color=gold" alt="GitHub Stars" /></a>
-  <a href="https://github.com/Venkatamanohar369/sih26008/network/members"><img src="https://img.shields.io/github/forks/Venkatamanohar369/sih26008?style=flat" alt="GitHub Forks" /></a>
-  <a href="https://github.com/Venkatamanohar369/sih26008/issues"><img src="https://img.shields.io/github/issues/Venkatamanohar369/sih26008" alt="Open Issues" /></a>
-</p>
-
-<p>
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&amp;logoColor=white" alt="Python 3.10+" />
-  <img src="https://img.shields.io/badge/YOLOv8n-NCNN%20%2F%20PT-00FFFF?logo=yolo&amp;logoColor=black" alt="YOLOv8n NCNN/PT" />
-  <img src="https://img.shields.io/badge/ESP32-115200%20UART%20JSON-E7352C?logo=espressif&amp;logoColor=white" alt="ESP32 Serial Telemetry" />
-  <img src="https://img.shields.io/badge/Raspberry%20Pi-4B%20Edge%20Host-A22846?logo=raspberrypi&amp;logoColor=white" alt="Raspberry Pi 4B" />
-  <img src="https://img.shields.io/badge/Streamlit-Industrial%20HMI-FF4B4B?logo=streamlit&amp;logoColor=white" alt="Streamlit HMI" />
-  <img src="https://img.shields.io/badge/SQLite-WAL%20Persistence-003B57?logo=sqlite&amp;logoColor=white" alt="SQLite WAL" />
 </p>
 
 <p>
@@ -129,19 +117,7 @@ Open **http://localhost:8501** (`DEMO` mode is default; wait ~1–2 minutes to w
 
 ## System Architecture
 
-```mermaid
-flowchart LR
-    Cam["USB Webcam (5 fps)<br/>camera.py"] --> Eng["Engine Background Thread<br/>engine.py (~1 inference/s)"]
-    Yolo["YOLOv8n (NCNN / PT)<br/>yolo_detector.py"] <--> Eng
-    ESP["ESP32 Serial JSON<br/>115200 baud · telemetry.py"] --> Eng
-    Eng -->|"New pass_count & valid frames"| Deg["DegradationScorer<br/>degradation.py"]
-    Deg -->|"EMA Score + Trend + Condition"| Eng
-    Eng -->|"CRITICAL"| Safe["SafetyMonitor & Stop Latch<br/>safety.py"]
-    Safe -.->|"Optional MOTOR_STOP"| ESP
-    Eng -->|"source = DEMO | LIVE"| DB["SQLite WAL<br/>database.py"]
-    Eng -->|"Snapshot only"| UI["Streamlit HMI (:8501)<br/>app.py"]
-    UI -->|"HTTPS"| CF["Cloudflare Tunnel"]
-```
+![PredBelt System Architecture](docs/diagrams/pipeline-architecture.svg)
 
 - **Single hardware owner:** `app.py` reads snapshots via `Engine.get_state()` (`@st.cache_resource`) and never opens `/dev/ttyUSB0` or the webcam directly, so multiple browser tabs never contend for hardware.
 - **No blind pass scoring:** If `pass_count` advances while the camera or YOLO is offline (`window_frames == 0`), the pass is **not scored** and is logged in `system_events`.
@@ -323,13 +299,7 @@ python -m pytest -v
 
 ---
 
-## Community, Roadmap & Support
-
-<div align="center">
-
-If this project helped you build or study edge-AI conveyor health monitoring, **consider giving it a [star](https://github.com/Venkatamanohar369/sih26008/stargazers)**!
-
-</div>
+## Contributing & Support
 
 - **Report a bug:** [Open a Bug Report](https://github.com/Venkatamanohar369/sih26008/issues/new?template=bug_report.md)
 - **Request a feature:** [Open a Feature Request](https://github.com/Venkatamanohar369/sih26008/issues/new?template=feature_request.md)
